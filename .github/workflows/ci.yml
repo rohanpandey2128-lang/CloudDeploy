@@ -1,0 +1,29 @@
+
+name: CloudDeploy CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  website-check:
+    name: Check Website Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Repository Code
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: test -f index.html
+
+      - name: Check CSS File
+        run: test -f website/style.css
+
+      - name: Display Success Message
+        run: echo "CloudDeploy website files verified successfully!"
